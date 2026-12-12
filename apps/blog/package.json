@@ -19,7 +19,7 @@
     "@acme/ui": "workspace:*",
     "gray-matter": "^4.0.3",
     "lucide-react": "catalog:",
-    "next": "^16.2.10",
+    "next": "^16.5.1",
     "next-mdx-remote": "^6.0.0",
     "react": "catalog:react19",
     "react-dom": "catalog:react19",
