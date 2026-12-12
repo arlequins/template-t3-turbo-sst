@@ -2,6 +2,13 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.4](https://github.com/arlequins/template-t3-turbo-sst/compare/v1.2.3...v1.2.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** patch web and transitive dependencies ([#65](https://github.com/arlequins/template-t3-turbo-sst/issues/65)) ([4608e3f](https://github.com/arlequins/template-t3-turbo-sst/commit/4608e3fc49bda2c434116b6e66087a21b052ef9c))
+
 ## [1.2.3](https://github.com/arlequins/template-t3-turbo-sst/compare/v1.2.2...v1.2.3) (2026-11-09)
 
 
