@@ -1,0 +1,65 @@
+{
+  "root": false,
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/out",
+      "!**/.next",
+      "!**/.turbo",
+      "!**/next-env.d.ts",
+      "!**/pnpm-lock.yaml"
+    ]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              "@starter/**",
+              "@hono/**",
+              "@tanstack/**",
+              "@trpc/**",
+              ":PACKAGE:",
+              ":ALIAS:",
+              ":PATH:"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "apps/**/*.ts",
+        "apps/**/*.tsx",
+        "packages/**/*.ts",
+        "turbo.json"
+      ],
+      "formatter": { "lineWidth": 120 }
+    },
+    {
+      "includes": ["apps/web/src/shared/brand.ts"],
+      "formatter": { "lineWidth": 200 }
+    }
+  ],
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "personal-starter",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.19.0",
+  "engines": {
+    "node": "^24.14.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "db:init": "pnpm --filter @starter/db init-local",
+    "architecture:check": "node scripts/check-architecture.mjs",
+    "check": "pnpm architecture:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.5",
+    "turbo": "2.10.5",
+    "typescript": "catalog:"
+  }
+}

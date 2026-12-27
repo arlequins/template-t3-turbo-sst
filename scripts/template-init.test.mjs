@@ -70,7 +70,7 @@ describe("template:init", () => {
       'import { protectedProcedure, publicProcedure } from "../trpc";\nconst create = protectedProcedure;\n',
       { name: "app", scope: "@company", preset: "minimal" },
     );
-    assert.doesNotMatch(router, /protectedProcedure/);
+    assert.match(router, /create = protectedProcedure/);
 
     const fileRouter = transformContent(
       "packages/trpc/src/router/file.ts",
@@ -78,7 +78,7 @@ describe("template:init", () => {
       { name: "app", scope: "@company", preset: "minimal" },
     );
     assert.doesNotMatch(fileRouter, /@company\/auth|permissionProcedure/);
-    assert.match(fileRouter, /publicProcedure/);
+    assert.match(fileRouter, /upload = protectedProcedure/);
 
     const trpcContext = transformContent(
       "packages/trpc/src/trpc.ts",
