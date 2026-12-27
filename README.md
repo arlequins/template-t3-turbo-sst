@@ -1,8 +1,28 @@
 # template-t3-turbo-sst
 
-**v1.0.1** - A reusable pnpm monorepo template for a client-only Next.js
-frontend, Hono and tRPC API, Drizzle PostgreSQL persistence, OIDC authentication,
-and optional SST batch and deployment infrastructure.
+Start here for a web product with a client-only Next.js frontend, a Hono and
+tRPC API, and Drizzle on PostgreSQL. Authentication, background jobs and AWS
+deployment can be selected during initialization.
+
+## Choose the starting point
+
+| First feature | Repository |
+| --- | --- |
+| Product UI, API and database | This repository |
+| Local chat with Ollama and MinIO | [Conversation starter](https://github.com/arlequins/template-agent) |
+| Indexed documents, citations and evaluation | [Knowledge starter](https://github.com/arlequins/template-knowledge-agent) |
+| Account-wide IAM and budget controls | [AWS baseline](https://github.com/arlequins/template-sst-aws) |
+
+Use a fresh copy for each project. Read the [runtime requirements](#requirements)
+and [preview the initializer](#create-a-project) before changing files.
+Run the following checks in the untouched starter with the versions pinned in
+[package.json](package.json). They do not provision a database or AWS resources.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test:template-init
+pnpm architecture:check
+```
 
 ## Stack
 
