@@ -9,13 +9,13 @@ const sourceExtensions = new Set([".ts", ".tsx", ".mts", ".mjs"]);
 const workspaceScope = (() => {
   try {
     const packageJson = JSON.parse(
-      readFileSync(join(root, "packages/ui/package.json"), "utf8"),
+      readFileSync(join(root, "packages/service/package.json"), "utf8"),
     );
     return typeof packageJson.name === "string"
       ? packageJson.name.split("/")[0]
-      : "@arlequins";
+      : "@workspace";
   } catch {
-    return "@arlequins";
+    return "@workspace";
   }
 })();
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

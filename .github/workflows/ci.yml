@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate GitHub Actions workflows
-        uses: docker://rhysd/actionlint:1.7.7
+        uses: docker://rhysd/actionlint:1.7.12
 
   environment-contract:
     runs-on: ubuntu-latest
@@ -69,11 +69,42 @@ jobs:
       - name: Test repository against isolated PostgreSQL
         run: pnpm test:integration
 
+  personal-workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: workspace_test
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d workspace_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./tooling/github/setup
+      - name: Generate a separate local app and test both stores
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/workspace_test
+          NEXT_TELEMETRY_DISABLED: "1"
+          TURBO_TELEMETRY_DISABLED: "1"
+        run: |
+          node scripts/create-personal.mjs --name desk-demo --scope @studio --parent "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/desk-demo"
+          pnpm install --frozen-lockfile
+          pnpm check
+          node "$GITHUB_WORKSPACE/node_modules/knip/bin/knip.js"
+
   template-portability:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-26-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -81,13 +112,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: ".nvmrc"
-
-      - name: Test runtime and template initializer
-        run: pnpm test:runtime && pnpm test:template-init
+      - uses: ./tooling/github/check-portability
 
   template-output:
     strategy:

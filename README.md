@@ -1,5 +1,24 @@
 # template-t3-turbo-sst
 
+## Start a personal TypeScript project
+
+Generate a standalone Next.js + Hono + tRPC app with a real task flow, TanStack Query,
+Zod, Tailwind and a storage port. It starts in memory. The optional PostgreSQL
+adapter uses Drizzle. No cloud account, Docker or API key is needed to try it.
+
+```sh
+node scripts/create-personal.mjs --name task-desk --dry-run
+node scripts/create-personal.mjs --name task-desk
+```
+
+In the new sibling directory `task-desk`, run `pnpm install --frozen-lockfile`,
+`pnpm check` and `pnpm dev`. Open http://127.0.0.1:43170.
+The local-only app has no authentication. Restarting its default API clears the list.
+See [the personal workspace guide](docs/personal-workspace.md) for the folder map,
+custom naming, local database setup and a two-tab conflict test.
+
+## Full application template
+
 Start here for a web product with a client-only Next.js frontend, a Hono and
 tRPC API, and Drizzle on PostgreSQL. Authentication, background jobs and AWS
 deployment can be selected during initialization.
@@ -8,7 +27,8 @@ deployment can be selected during initialization.
 
 | First feature | Repository |
 | --- | --- |
-| Product UI, API and database | This repository |
+| Local product idea or developer tool | [Personal workspace](docs/personal-workspace.md) |
+| Product UI, OIDC, API and cloud deployment | Full initializer below |
 | Local chat with Ollama and MinIO | [Conversation starter](https://github.com/arlequins/template-agent) |
 | Indexed documents, citations and evaluation | [Knowledge starter](https://github.com/arlequins/template-knowledge-agent) |
 | Account-wide IAM and budget controls | [AWS baseline](https://github.com/arlequins/template-sst-aws) |
@@ -73,7 +93,7 @@ pnpm template:init -- --name customer-portal --scope @company --domain customer.
 pnpm install
 ```
 
-The minimal preset keeps `web + api + trpc + db`. Use `--features` to select
+The minimal preset keeps `web + api + trpc + db`. Without authentication, post mutations and upload requests are denied. Use `--features` to select
 `auth`, `batch`, `sst`, `example-ui`, or the independently versioned
 `blog-theme`. `--prune` physically removes omitted modules and the lockfile; the
 next install creates a lockfile for the selected composition.

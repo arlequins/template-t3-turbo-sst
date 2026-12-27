@@ -9,6 +9,7 @@
     "binaries",
     "unresolved"
   ],
+  "ignore": ["starters/personal/**"],
   "ignoreBinaries": ["create-migration", "with-env"],
   "ignoreDependencies": ["k6"],
   "workspaces": {

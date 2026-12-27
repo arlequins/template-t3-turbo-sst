@@ -1,0 +1,20 @@
+# Match the formatter and shell scripts on Windows, macOS, and Linux.
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.husky/** text eol=lf
+*.sh text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf

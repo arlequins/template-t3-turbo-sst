@@ -8,4 +8,4 @@ pnpm check:fix
 git add -u
 
 echo "pre-commit: typecheck"
-pnpm typecheck
+pnpm run typecheck

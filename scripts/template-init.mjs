@@ -304,7 +304,7 @@ export function transformContent(relativePath, source, options) {
         )
         .replace(
           /export const protectedProcedure = t\.procedure[\s\S]*$/,
-          "export const protectedProcedure = publicProcedure;\n",
+          'export const protectedProcedure = t.procedure.use(() => {\n  throw new TRPCError({ code: "UNAUTHORIZED", message: "Authentication is disabled. Writes are unavailable." });\n});\n',
         );
     }
     if (relativePath === "packages/trpc/src/context.ts") {
@@ -358,28 +358,23 @@ export function transformContent(relativePath, source, options) {
         .replace(/import \{ Permission \} from "[^"]+\/auth";\n/, "")
         .replace(
           'import { permissionProcedure, publicProcedure } from "../trpc";',
-          'import { publicProcedure } from "../trpc";',
-        )
-        .replace(
           'import { protectedProcedure, publicProcedure } from "../trpc";',
-          'import { publicProcedure } from "../trpc";',
         )
         .replaceAll(
           "permissionProcedure(Permission.POST_WRITE)",
-          "publicProcedure",
-        )
-        .replaceAll("protectedProcedure", "publicProcedure");
+          "protectedProcedure",
+        );
     }
     if (relativePath === "packages/trpc/src/router/file.ts") {
       output = output
         .replace(/import \{ Permission \} from "[^"]+\/auth";\n/, "")
         .replace(
           'import { permissionProcedure } from "../trpc";',
-          'import { publicProcedure } from "../trpc";',
+          'import { protectedProcedure } from "../trpc";',
         )
         .replace(
           "permissionProcedure(Permission.POST_WRITE)",
-          "publicProcedure",
+          "protectedProcedure",
         );
     }
     if (relativePath === "packages/trpc/src/router/auth.ts") {
@@ -426,14 +421,14 @@ export function transformContent(relativePath, source, options) {
       relativePath ===
       "apps/web/src/components/authorization/permission-gate.tsx"
     ) {
-      output = `export const Permission = { POST_WRITE: "post:write" } as const;\n\nexport function PermissionGate(props: { children: React.ReactNode; fallback?: React.ReactNode; permission?: unknown }) {\n  return props.children;\n}\n`;
+      output = `export const Permission = { POST_WRITE: "post:write" } as const;\n\nexport function PermissionGate(props: { children: React.ReactNode; fallback?: React.ReactNode; permission?: unknown }) {\n  return props.fallback ?? null;\n}\n`;
     }
     if (
       relativePath ===
       "apps/web/src/components/authorization/access-boundary.tsx"
     ) {
       output =
-        "export function AccessBoundary(props: { children: React.ReactNode; permission?: unknown }) {\n  return props.children;\n}\n";
+        "export function AccessBoundary(props: { children: React.ReactNode; permission?: unknown }) {\n  return null;\n}\n";
     }
     if (relativePath === "apps/web/src/trpc/react.tsx") {
       output = output
