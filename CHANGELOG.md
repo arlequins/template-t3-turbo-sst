@@ -2,6 +2,19 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0](https://github.com/arlequins/template-t3-turbo-sst/compare/v1.2.4...v1.3.0) (2026-12-27)
+
+
+### Features
+
+* generate a personal TypeScript workspace with a tested storage boundary ([#71](https://github.com/arlequins/template-t3-turbo-sst/issues/71)) ([404e503](https://github.com/arlequins/template-t3-turbo-sst/commit/404e5031a644d1bbd15770f40c09fd12417cd2c1))
+
+
+### Bug Fixes
+
+* **deps:** address dependency security alerts ([#67](https://github.com/arlequins/template-t3-turbo-sst/issues/67)) ([4ce4ead](https://github.com/arlequins/template-t3-turbo-sst/commit/4ce4ead038001809157eb73427d5ae29531845a1))
+* **deps:** secure remaining dependencies ([#69](https://github.com/arlequins/template-t3-turbo-sst/issues/69)) ([079abf2](https://github.com/arlequins/template-t3-turbo-sst/commit/079abf216e0f6469ce7e8f16b5cf6d76e2c43655))
+
 ## [1.2.4](https://github.com/arlequins/template-t3-turbo-sst/compare/v1.2.3...v1.2.4) (2026-12-12)
 
 
