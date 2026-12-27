@@ -47,6 +47,13 @@ This example is for one person on a trusted machine. It binds to loopback and ch
 
 The minimal preset keeps the larger API shape. Without auth, post changes and upload requests are denied. Older generated projects need a separate review before deployment.
 
+## Portability checks
+
+Pull requests and main run the runtime and generator tests on Linux, Windows
+and Intel macOS 26. For Apple Silicon, run **macOS ARM64 portability** from
+the Actions tab. Both paths use the same test commands. No packages or
+cloud credentials are needed for the portability suite.
+
 ## Maintenance
 
 Update the personal workspace and its own pnpm-lock.yaml together. Keep the file manifest explicit. CI generates a new directory, installs the lockfile unchanged, runs Knip separately for each workspace and exercises both stores against the same contract. Test short and long scopes when changing aliases or formatting.

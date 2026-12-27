@@ -1,0 +1,12 @@
+name: Check template portability
+description: Exercise runtime and generation without installing dependencies
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v5
+    - uses: actions/setup-node@v6
+      with:
+        node-version-file: ".nvmrc"
+    - name: Test runtime and template initializer
+      shell: bash
+      run: pnpm test:runtime && pnpm test:template-init
